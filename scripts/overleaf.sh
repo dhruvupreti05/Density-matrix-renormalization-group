@@ -32,7 +32,7 @@ for file in *.tex; do
     fi
 
     if grep -q '\\documentclass' "$file"; then
-        pdflatex -interaction=nonstopmode -halt-on-error "$file"
+        pdflatex -shell-escape -interaction=nonstopmode -halt-on-error "$file"
         mv "${file%.tex}.pdf" pdfs/
     else
         echo "Skipping $file"
